@@ -1,0 +1,4 @@
+/target
+*.zip
+settings.json
+.DS_Store

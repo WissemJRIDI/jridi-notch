@@ -1,0 +1,39 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "rustfmt, clippy" }
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo build --release
+  cross-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "x86_64-pc-windows-gnu" }
+      - run: cargo check --target x86_64-pc-windows-gnu --all-targets
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local Markdown links resolve
+        run: |
+          python3 - <<'EOF'
+          import os,re,sys
+          bad=[]
+          for root,_,files in os.walk('.'):
+              if 'target' in root: continue
+              for f in files:
+                  if f.endswith('.md'):
+                      p=os.path.join(root,f); t=open(p).read()
+                      for m in re.findall(r'\]\(([^)#]+)',t):
+                          if m.startswith(('http','mailto')): continue
+                          if not os.path.exists(os.path.normpath(os.path.join(root,m))): bad.append((p,m))
+          print(bad); sys.exit(1 if bad else 0)
+          EOF

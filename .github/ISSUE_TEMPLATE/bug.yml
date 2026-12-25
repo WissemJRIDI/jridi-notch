@@ -1,0 +1,16 @@
+name: Bug report
+description: Something broken
+labels: [bug]
+body:
+  - type: input
+    id: windows
+    attributes: { label: Windows version }
+    validations: { required: true }
+  - type: input
+    id: dpi
+    attributes: { label: DPI scale and monitor layout }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened }
+    validations: { required: true }
