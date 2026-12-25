@@ -11,7 +11,16 @@
 
 ![JRIDI Notch demo: pill expands into Music panel, dock magnifies](docs/assets/demo.gif)
 
-*Illustration (seeded dummy state, generated — not a screen capture): hover-expand notch and magnifying dock. Real captures welcome via PR.*
+*The GIF above is a generated illustration with seeded dummy state — not a screen capture. A real capture is coming; see below.*
+
+## Real capture coming / how to record
+
+This is a Windows-only overlay, so the demo must be recorded on Windows running the real exe — no mock-up will be passed off as footage. To record it yourself (30–45 s):
+
+1. Build: `cargo build --target x86_64-pc-windows-gnu --release` (or MSVC on Windows).
+2. Install ffmpeg if needed: `winget install --id Gyan.FFmpeg -e`.
+3. Run the bundled recorder from the Titan record kit: `powershell -ExecutionPolicy Bypass -File .\RECORD.ps1 -App notch` — it launches `jridi-notch.exe`, records the desktop via ffmpeg `gdigrab`, and prompts the interaction steps (hover the notch, open widgets/control center, sweep the dock).
+4. It outputs `captures\notch-real-<timestamp>.mp4` + `.gif` (palette two-pass). Drop them in `docs/assets/` as `demo-real.*` via PR and this section gets replaced by the real footage.
 
 ## Highlights
 
